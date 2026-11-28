@@ -69,14 +69,19 @@ export function RunwayChart({
   const isBreached = runway.riskDetected || minBalance < 0;
 
   return (
-    <div className="flex-1 flex flex-col p-4 bg-zinc-950 overflow-hidden select-none">
+    <div id="runway-chart" className="flex-1 flex flex-col p-4 bg-zinc-950 overflow-hidden select-none">
       {/* Chart Controls & Header */}
       <div className="flex items-center justify-between mb-3 shrink-0">
         <div className="flex items-center gap-2">
           <ChartIcon className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
-            Cashflow Runway Projection
-          </h3>
+          <div>
+            <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+              Cash flow runway forecast
+            </h3>
+            <p className="text-[10px] text-zinc-500">
+              Projected balance over time. Select a scenario to compare it with the main ledger.
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
@@ -219,7 +224,7 @@ export function RunwayChart({
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
             <span className="w-4 h-0.5 bg-emerald-400 inline-block" />
-            <span className="text-zinc-300">Solid: main ledger</span>
+              <span className="text-zinc-300">Solid: main ledger</span>
           </div>
           {isScenarioActive && (
             <div className="flex items-center gap-1.5">
@@ -230,7 +235,7 @@ export function RunwayChart({
         </div>
         <div className="flex items-center gap-1.5 text-zinc-400">
           <span className="h-2 w-2 rounded-full bg-rose-500" />
-          <span>Red markers: Deficit / Insolvency points (&lt; $0)</span>
+          <span>Red: balance below $0</span>
         </div>
       </div>
     </div>

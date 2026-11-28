@@ -8,6 +8,8 @@ import { RunwayChart } from "../center/runway-chart";
 import { TransactionSidebar } from "../ledger/transaction-sidebar";
 import { CreateBranchModal } from "../sidebar/create-branch-modal";
 import { DiffDrawer } from "../sidebar/diff-drawer";
+import { GettingStartedGuide } from "./getting-started-guide";
+import { apiUrl } from "@/lib/api";
 import type {
   Branch,
   CommitNode,
@@ -54,7 +56,7 @@ export function Workspace() {
   // Fetch full state from API
   const fetchState = useCallback(async (days = horizonDays) => {
     try {
-      const res = await fetch(`/api/branches?days=${days}`);
+      const res = await fetch(apiUrl(`/api/branches?days=${days}`));
       const data = await res.json();
       if (data.success) {
         setBranches(data.branches);
@@ -82,7 +84,7 @@ export function Workspace() {
   // Checkout branch
   const handleCheckout = async (branchId: string) => {
     try {
-      const res = await fetch("/api/branches/checkout", {
+      const res = await fetch(apiUrl("/api/branches/checkout"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ branchId }),
@@ -103,7 +105,7 @@ export function Workspace() {
 
   // Fork / Create branch
   const handleFork = async (name: string, fromNodeId?: string) => {
-    const res = await fetch("/api/branches", {
+    const res = await fetch(apiUrl("/api/branches"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, fromBranchId: "b_main", fromNodeId }),
@@ -118,7 +120,7 @@ export function Workspace() {
   // Delete branch
   const handleDeleteBranch = async (branchId: string) => {
     try {
-      const res = await fetch(`/api/branches?branchId=${branchId}`, {
+      const res = await fetch(apiUrl(`/api/branches?branchId=${encodeURIComponent(branchId)}`), {
         method: "DELETE",
       });
       const data = await res.json();
@@ -140,7 +142,7 @@ export function Workspace() {
   }) => {
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/commits", {
+      const res = await fetch(apiUrl("/api/commits"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -158,7 +160,7 @@ export function Workspace() {
   // Revert Commit
   const handleRevertCommit = async (commitId: string) => {
     try {
-      const res = await fetch("/api/commits/revert", {
+      const res = await fetch(apiUrl("/api/commits/revert"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ commitId, branchId: activeBranchId }),
@@ -177,7 +179,9 @@ export function Workspace() {
     if (!activeBranch || activeBranch.name === "main") return;
     try {
       const res = await fetch(
-        `/api/diff?sourceBranchId=${activeBranch.id}&targetBranchId=b_main`
+        apiUrl(
+          `/api/diff?sourceBranchId=${encodeURIComponent(activeBranch.id)}&targetBranchId=b_main`
+        )
       );
       const data = await res.json();
       if (data.success) {
@@ -194,7 +198,7 @@ export function Workspace() {
     if (!activeBranch || activeBranch.name === "main") return;
     setIsMerging(true);
     try {
-      const res = await fetch("/api/branches/merge", {
+      const res = await fetch(apiUrl("/api/branches/merge"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -238,8 +242,24 @@ export function Workspace() {
         riskDetected={safeToSpend.riskDetected}
       />
 
-      {/* Main 3-Pane Layout Container */}
-      <main className="flex-1 flex overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <GettingStartedGuide
+          hasSampleStartingBalance={commits.some(
+            (commit) =>
+              commit.payload.category === "Starting Balance" &&
+              commit.payload.description === "Initial balance for main branch"
+          )}
+          onAddTransaction={async () => {
+            if (activeBranchId !== "b_main") {
+              await handleCheckout("b_main");
+            }
+            document.getElementById("transaction-amount")?.focus();
+          }}
+          onCreateScenario={() => setIsCreateModalOpen(true)}
+        />
+
+        {/* Main 3-Pane Layout Container */}
+        <main className="flex-1 min-h-0 flex overflow-hidden">
         {/* Pane 1: Left Sidebar (w-72) */}
         <BranchSidebar
           branches={branches}
@@ -283,7 +303,8 @@ export function Workspace() {
           onRevertCommit={handleRevertCommit}
           isSubmitting={isSubmitting}
         />
-      </main>
+        </main>
+      </div>
 
       {/* Modals */}
       <CreateBranchModal

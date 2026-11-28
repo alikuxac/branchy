@@ -17,11 +17,13 @@ describe("Daily Cashflow Projection Simulator (AIO-520)", () => {
     const manager = new BranchManager({ initialBalance: 500 });
     const main = manager.getBranch("main")!;
 
-    manager.commit({
-      branchId: main.id,
+    manager.addCommit(main.id, {
       message: "Baseline deposit",
       delta: 1000,
-      payload: { amount: 1000, category: "Income", type: "income" },
+      amount: 1000,
+      category: "Income",
+      type: "income",
+      timestamp: BASE_START_MS + 30 * DAY_MS,
     });
 
     const timeline = manager.projectTimeline(main.id, 30, {

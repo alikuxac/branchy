@@ -52,7 +52,7 @@ export function BranchSidebar({
   );
 
   return (
-    <aside className="w-72 border-r border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden h-[calc(100vh-3.5rem)]">
+    <aside className="w-72 h-full min-h-0 border-r border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden">
       {/* 1. Overview Metrics */}
       <div className="p-4 border-b border-zinc-800 space-y-3">
         {/* Actual Balance Card */}
@@ -60,7 +60,7 @@ export function BranchSidebar({
           <div className="flex items-center justify-between text-xs text-zinc-400 mb-1">
             <span className="flex items-center gap-1.5 font-medium">
               <Shield className="h-3.5 w-3.5 text-emerald-400" />
-              Actual Balance
+              Main ledger balance
             </span>
             <span className="text-[10px] font-mono text-zinc-500">main</span>
           </div>
@@ -84,7 +84,7 @@ export function BranchSidebar({
               ) : (
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               )}
-              Safe-to-Spend
+              Safe to spend
             </span>
             <span className="text-[10px] uppercase tracking-wider font-semibold">
               {safeToSpend.riskDetected ? "Deficit Risk" : "Stable Runway"}
@@ -94,7 +94,7 @@ export function BranchSidebar({
             {formatCurrency(safeToSpend.safeToSpend)}
           </div>
           <p className="text-[10px] mt-1 text-zinc-400">
-            Min runway balance: {formatCurrency(safeToSpend.projectedMinBalance)}
+            Lowest projected balance: {formatCurrency(safeToSpend.projectedMinBalance)}
           </p>
         </div>
       </div>
@@ -104,7 +104,7 @@ export function BranchSidebar({
         {/* Main Branch */}
         <div>
           <div className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider px-2 mb-2">
-            Base Ledger
+            Main ledger
           </div>
           {mainBranch && (
             <button
@@ -143,7 +143,7 @@ export function BranchSidebar({
 
           {scenarioBranches.length === 0 ? (
             <div className="p-3 rounded-lg border border-dashed border-zinc-800 text-center text-xs text-zinc-500">
-              No scenarios created yet.
+              No scenarios yet.
             </div>
           ) : (
             <div className="space-y-1.5">
@@ -190,7 +190,7 @@ export function BranchSidebar({
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 transition-all"
         >
           <GitFork className="h-3.5 w-3.5 text-indigo-400" />
-          <span>Tạo kịch bản mới</span>
+          <span>Create a new scenario</span>
         </button>
 
         {!isMain && (
@@ -214,7 +214,7 @@ export function BranchSidebar({
                 className="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-[11px] font-medium text-white bg-emerald-600 hover:bg-emerald-500 transition-colors disabled:opacity-50"
               >
                 <GitMerge className="h-3 w-3" />
-                <span>{isMerging ? "Merging..." : "Chốt phương án"}</span>
+                <span>{isMerging ? "Merging..." : "Merge scenario"}</span>
               </button>
             </div>
 
@@ -223,7 +223,7 @@ export function BranchSidebar({
               className="w-full flex items-center justify-center gap-1.5 px-2 py-1 rounded text-[10px] text-rose-400 hover:bg-rose-500/10 transition-colors"
             >
               <Trash2 className="h-3 w-3" />
-              <span>Xóa nhánh thử nghiệm</span>
+              <span>Delete scenario</span>
             </button>
           </div>
         )}

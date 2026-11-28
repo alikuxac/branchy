@@ -3,7 +3,10 @@ main = "src/index.ts"
 compatibility_date = "2026-10-01"
 
 # Cloudflare D1 Database Binding
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "branchy-db"
-# database_id = "<your-d1-database-uuid>"
+[[d1_databases]]
+binding = "DB"
+database_name = "branchy-db"
+# Use "local" for Wrangler's local D1 emulator. Replace with a real D1
+# database ID only when configuring a remote deployment.
+database_id = "local"
+migrations_dir = "../../packages/db/migrations"

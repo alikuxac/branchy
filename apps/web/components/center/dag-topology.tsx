@@ -46,19 +46,26 @@ export function DAGTopology({
     <div className="h-64 border-b border-zinc-800 bg-zinc-950/60 p-4 flex flex-col shrink-0 relative overflow-hidden">
       {/* Topology Header */}
       <div className="flex items-center justify-between mb-3 shrink-0">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <Layers className="h-4 w-4 text-indigo-400" />
-          <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
-            DAG Topology & Branch Rails
-          </h3>
-          <span className="text-[10px] text-zinc-500 font-mono">
-            ({commits.length} commits)
-          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2">
+              <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+                Transaction history
+              </h3>
+              <span className="text-[10px] text-zinc-500 font-mono">
+                {commits.length} transactions
+              </span>
+            </div>
+            <p className="text-[10px] text-zinc-500">
+              Each node is a transaction. Scenarios are separate what-if branches.
+            </p>
+          </div>
         </div>
         <div className="flex items-center gap-3 text-[11px] font-mono">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span className="text-zinc-400">main (actual)</span>
+            <span className="text-zinc-400">main · primary ledger</span>
           </div>
           {isScenarioActive && (
             <div className="flex items-center gap-1.5">
@@ -177,7 +184,7 @@ export function DAGTopology({
                 <div className="flex items-center gap-4 z-10 pl-2">
                   {scenarioCommits.length === 0 ? (
                     <span className="text-[11px] text-zinc-500 italic pl-2">
-                      Forked point ready. Add projected commits in right sidebar.
+                      Scenario created. Add a planned transaction in the right panel.
                     </span>
                   ) : (
                     scenarioCommits.map((node) => {

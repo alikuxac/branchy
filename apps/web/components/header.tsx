@@ -42,7 +42,7 @@ export function Header({
             </span>
           </div>
           <p className="text-[11px] text-zinc-400 hidden sm:block">
-            Git-Powered Financial Runway & What-If Scenarios
+            Track transactions · Test scenarios · Forecast cash flow
           </p>
         </div>
       </div>

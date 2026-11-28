@@ -104,14 +104,14 @@ export function TransactionSidebar({
   };
 
   return (
-    <aside className="w-80 border-l border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden h-[calc(100vh-3.5rem)]">
+    <aside className="w-80 h-full min-h-0 border-l border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden">
       {/* 1. Fast Transaction Entry Form */}
       <div className="p-4 border-b border-zinc-800 shrink-0">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-1.5">
             <Plus className="h-4 w-4 text-emerald-400" />
             <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
-              Quick Transaction
+              Add transaction
             </h3>
           </div>
           {/* Commit Classification Pill */}
@@ -122,7 +122,7 @@ export function TransactionSidebar({
                 : "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
             }`}
           >
-            Type: {commitTag}
+            {commitTag === "actual" ? "Main ledger" : "Scenario"}
           </span>
         </div>
 
@@ -133,7 +133,7 @@ export function TransactionSidebar({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form id="transaction-form" onSubmit={handleSubmit} className="space-y-3">
           {/* Income vs Expense Toggle */}
           <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-medium">
             <button
@@ -172,6 +172,7 @@ export function TransactionSidebar({
                 $
               </span>
               <input
+                id="transaction-amount"
                 type="number"
                 step="any"
                 min="0.01"
@@ -205,7 +206,7 @@ export function TransactionSidebar({
           {/* Target Branch Option */}
           <div>
             <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Commit Target Branch
+              Record in
             </label>
             <select
               value={targetBranchId}
@@ -214,7 +215,7 @@ export function TransactionSidebar({
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
-                  {b.name} {b.name === "main" ? "(actual)" : "(what-if)"}
+                  {b.name} {b.name === "main" ? "(main ledger)" : "(scenario)"}
                 </option>
               ))}
             </select>
@@ -223,7 +224,7 @@ export function TransactionSidebar({
           {/* Description */}
           <div>
             <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Note / Description
+              Note / description
             </label>
             <input
               type="text"
@@ -240,7 +241,7 @@ export function TransactionSidebar({
             className="w-full flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs transition-colors disabled:opacity-50 shadow-md shadow-indigo-950"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>{isSubmitting ? "Committing..." : "Commit Transaction"}</span>
+            <span>{isSubmitting ? "Saving..." : "Save transaction"}</span>
           </button>
         </form>
       </div>
@@ -251,18 +252,18 @@ export function TransactionSidebar({
           <div className="flex items-center gap-1.5">
             <History className="h-4 w-4 text-zinc-400" />
             <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
-              Commit History
+              Transaction history
             </h3>
           </div>
           <span className="text-[10px] text-zinc-500 font-mono">
-            {commits.length} log items
+            {commits.length} transactions
           </span>
         </div>
 
         <div className="flex-1 overflow-y-auto space-y-2 pr-1">
           {commits.length === 0 ? (
             <div className="p-4 text-center text-xs text-zinc-500">
-              No commit history recorded.
+              No transactions yet.
             </div>
           ) : (
             commits.map((commit) => {
@@ -311,11 +312,11 @@ export function TransactionSidebar({
                     <button
                       onClick={() => handleRevert(commit.id)}
                       disabled={isReverting}
-                      title="Create counter-transaction reverting this commit"
+                      title="Create a reversing transaction to undo this entry"
                       className="flex items-center gap-1 text-zinc-400 hover:text-amber-400 transition-colors disabled:opacity-50"
                     >
                       <RotateCcw className="h-3 w-3" />
-                      <span>{isReverting ? "Reverting..." : "Revert"}</span>
+                      <span>{isReverting ? "Undoing..." : "Undo"}</span>
                     </button>
                   </div>
                 </div>

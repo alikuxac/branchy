@@ -27,7 +27,7 @@ export function CreateBranchModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError("Please specify a scenario branch name");
+      setError("Please enter a name for this scenario.");
       return;
     }
 
@@ -53,7 +53,7 @@ export function CreateBranchModal({
           <div className="flex items-center gap-2">
             <GitBranch className="h-4 w-4 text-indigo-400" />
             <h3 className="font-semibold text-sm text-zinc-100">
-              Create What-If Scenario Branch
+              Create a what-if scenario
             </h3>
           </div>
           <button
@@ -74,7 +74,7 @@ export function CreateBranchModal({
 
           <div>
             <label className="block text-xs font-medium text-zinc-300 mb-1">
-              Scenario Name
+              Scenario name
             </label>
             <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm focus-within:border-indigo-500">
               <span className="text-zinc-500 font-mono text-xs select-none mr-1">
@@ -84,26 +84,26 @@ export function CreateBranchModal({
                 type="text"
                 value={name.replace(/^scenario\//, "")}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="mua-xe-may, doi-tro, freelancer-trip"
+              placeholder="buy-a-motorbike, move-apartments, vacation"
                 className="w-full bg-transparent text-zinc-100 placeholder:text-zinc-600 focus:outline-none font-mono text-xs"
                 autoFocus
               />
             </div>
             <p className="text-[11px] text-zinc-500 mt-1">
-              Creates an isolated timeline that will not alter real ledger balances until merged.
+              A scenario is an isolated test. It will not change your real balance unless you choose Merge.
             </p>
           </div>
 
           <div>
             <label className="block text-xs font-medium text-zinc-300 mb-1">
-              Fork from Commit (Optional)
+              Start from transaction (optional)
             </label>
             <select
               value={selectedNodeId}
               onChange={(e) => setSelectedNodeId(e.target.value)}
               className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 font-mono"
             >
-              <option value="">Latest commit on main (HEAD)</option>
+              <option value="">Latest transaction in the main ledger</option>
               {commits.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.id.slice(0, 8)} - {c.message} (
@@ -127,7 +127,7 @@ export function CreateBranchModal({
               className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>{loading ? "Creating..." : "Fork Scenario"}</span>
+              <span>{loading ? "Creating..." : "Create scenario"}</span>
             </button>
           </div>
         </form>
