@@ -47,17 +47,19 @@ export function CreateBranchModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70  p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="create-scenario-title" className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900  overflow-hidden">
         <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
           <div className="flex items-center gap-2">
             <GitBranch className="h-4 w-4 text-indigo-400" />
-            <h3 className="font-semibold text-sm text-zinc-100">
+            <h3 id="create-scenario-title" className="font-semibold text-sm text-zinc-100">
               Create a what-if scenario
             </h3>
           </div>
           <button
             onClick={onClose}
+            type="button"
+            aria-label="Close scenario dialog"
             className="text-zinc-400 hover:text-zinc-200 p-1 rounded-md transition-colors"
           >
             <X className="h-4 w-4" />
@@ -73,7 +75,7 @@ export function CreateBranchModal({
           )}
 
           <div>
-            <label className="block text-xs font-medium text-zinc-300 mb-1">
+            <label htmlFor="scenario-name" className="block text-xs font-medium text-zinc-300 mb-1">
               Scenario name
             </label>
             <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm focus-within:border-indigo-500">
@@ -81,6 +83,7 @@ export function CreateBranchModal({
                 scenario/
               </span>
               <input
+                id="scenario-name"
                 type="text"
                 value={name.replace(/^scenario\//, "")}
                 onChange={(e) => setName(e.target.value)}
@@ -89,16 +92,17 @@ export function CreateBranchModal({
                 autoFocus
               />
             </div>
-            <p className="text-[11px] text-zinc-500 mt-1">
+            <p className="text-xs text-zinc-500 mt-1">
               A scenario is an isolated test. It will not change your real balance unless you choose Merge.
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-300 mb-1">
+            <label htmlFor="scenario-start" className="block text-xs font-medium text-zinc-300 mb-1">
               Start from transaction (optional)
             </label>
             <select
+              id="scenario-start"
               value={selectedNodeId}
               onChange={(e) => setSelectedNodeId(e.target.value)}
               className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500 font-mono"

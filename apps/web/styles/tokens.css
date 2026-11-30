@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --background: #141415; --foreground: #ededed;
+  --card: #1a1a1c; --card-foreground: var(--foreground);
+  --surface-deep: #101011; --surface-raised: #242426; --surface-hover: #2c2c2f;
+  --border: #303033; --border-strong: #45454a;
+  --text-secondary: #b1b1b8; --text-muted: #919199;
+  --primary: #3870e8; --primary-hover: #477ef1; --primary-soft: #1c2a46; --primary-text: #95b7ff; --primary-foreground: #ffffff;
+  --emerald: #79c8a6; --positive-soft: #1c2c25; --rose: #f09196; --negative-soft: #332225; --amber: #d7b477; --amber-soft: #302a20;
+  --overlay: #000000b3;
+  --font-body: var(--font-geist-sans), Arial, sans-serif;
+  --font-display: var(--font-body); --font-code: var(--font-geist-mono), monospace;
+  --color-paper: var(--background); --color-paper-2: var(--surface-deep); --color-paper-3: var(--card);
+  --color-ink: var(--foreground); --color-ink-2: var(--text-secondary); --color-muted: var(--text-muted); --color-rule: var(--border);
+  --color-accent: var(--primary); --color-accent-ink: var(--primary-foreground); --color-focus: var(--primary-text);
+  --color-error: var(--rose); --color-success: var(--emerald); --font-outlier: var(--font-code);
+  --container: 1280px; --gutter: 48px; --gap-columns: 32px;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: .75rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --text-display: 4.5rem; --text-display-s: 3.5rem; --text-section: 2.5rem; --text-title: 1.25rem; --text-lead: 1.125rem;
+  --radius-card: 8px; --radius-input: 8px; --radius-pill: 24px; --rule-hair: 1px; --shadow-card: none; --tracking-display: 0;
+  --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 128px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1); --dur-micro: 140ms; --dur-short: 200ms; --dur-long: 420ms;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+}

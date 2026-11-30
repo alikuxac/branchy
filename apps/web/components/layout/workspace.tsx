@@ -20,8 +20,18 @@ import type {
   TransactionType,
 } from "@branchy/git-engine";
 
+const GUIDE_HIDDEN_STORAGE_KEY = "branchy:getting-started-hidden";
+
 export function Workspace() {
   const [loading, setLoading] = useState(true);
+  const [showGuide, setShowGuide] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return window.localStorage.getItem(GUIDE_HIDDEN_STORAGE_KEY) !== "true";
+    } catch {
+      return true;
+    }
+  });
   const [branches, setBranches] = useState<Branch[]>([]);
   const [activeBranchId, setActiveBranchId] = useState<string>("b_main");
   const [activeBranch, setActiveBranch] = useState<Branch | null>(null);
@@ -221,29 +231,43 @@ export function Workspace() {
     fetchState(days);
   };
 
+  const handleGuideVisibility = (visible: boolean) => {
+    setShowGuide(visible);
+    try {
+      window.localStorage.setItem(GUIDE_HIDDEN_STORAGE_KEY, String(!visible));
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+    if (!visible) document.getElementById("workspace-guide-toggle")?.focus();
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-zinc-950 text-zinc-400 flex items-center justify-center font-mono text-xs">
         <div className="flex items-center gap-2">
           <div className="h-4 w-4 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
-          <span>Mounting Financial DAG & Git Engine...</span>
+          <span>Loading your workspace…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans">
+    <div className="workspace-shell min-h-screen flex flex-col font-sans">
       {/* Top System Header */}
       <Header
         actualBalance={actualBalance}
         activeBranchName={activeBranch?.name || "main"}
         safeToSpend={safeToSpend.safeToSpend}
         riskDetected={safeToSpend.riskDetected}
+        showGuide={showGuide}
+        onToggleGuide={() => handleGuideVisibility(!showGuide)}
       />
 
+      <p className="workspace-alpha-notice"><strong>Alpha workspace</strong><span>Data is held in memory and resets when the API restarts. Use sample data.</span></p>
+
       <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-        <GettingStartedGuide
+        {showGuide && <GettingStartedGuide
           hasSampleStartingBalance={commits.some(
             (commit) =>
               commit.payload.category === "Starting Balance" &&
@@ -256,10 +280,11 @@ export function Workspace() {
             document.getElementById("transaction-amount")?.focus();
           }}
           onCreateScenario={() => setIsCreateModalOpen(true)}
-        />
+          onDismiss={() => handleGuideVisibility(false)}
+        />}
 
         {/* Main 3-Pane Layout Container */}
-        <main className="flex-1 min-h-0 flex overflow-hidden">
+        <main id="main-content" className="workspace-main flex-1 min-h-0">
         {/* Pane 1: Left Sidebar (w-72) */}
         <BranchSidebar
           branches={branches}
@@ -275,7 +300,7 @@ export function Workspace() {
         />
 
         {/* Pane 2: Center Main View (flex-1) */}
-        <section className="flex-1 flex flex-col overflow-hidden bg-zinc-950">
+        <section className="workspace-center flex flex-col">
           {/* Top: DAG Graph Topology View */}
           <DAGTopology
             branches={branches}

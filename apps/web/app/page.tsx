@@ -4,28 +4,28 @@ import { MetricsTicker } from "@/components/landing/metrics-ticker";
 import { FeatureBento } from "@/components/landing/feature-bento";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { TerminalPreview } from "@/components/landing/terminal-preview";
-import { PricingMatrix } from "@/components/landing/pricing-matrix";
+import { AlphaAccess } from "@/components/landing/pricing-matrix";
 import { FAQSection } from "@/components/landing/faq-section";
 import { Footer } from "@/components/landing/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Branchy — Git-Powered Financial Runway & DAG Ledger",
+  title: "Branchy — Personal finance for every what-if",
   description:
-    "Branch spending scenarios, calculate timeline diffs, and project cash flow without mutating the main financial history. 100% deterministic, zero AI baggage.",
+    "Try personal spending decisions in separate branches and compare their cash-flow impact. Explore Branchy's open-source alpha with sample data.",
 };
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="landing">
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content">
         <HeroSection />
         <MetricsTicker />
         <FeatureBento />
         <HowItWorks />
         <TerminalPreview />
-        <PricingMatrix />
+        <AlphaAccess />
         <FAQSection />
       </main>
       <Footer />

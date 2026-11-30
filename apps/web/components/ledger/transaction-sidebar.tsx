@@ -104,19 +104,19 @@ export function TransactionSidebar({
   };
 
   return (
-    <aside className="w-80 h-full min-h-0 border-l border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden">
+    <aside className="transaction-sidebar min-h-0 border-l border-zinc-800 bg-zinc-950 flex flex-col shrink-0 select-none overflow-hidden">
       {/* 1. Fast Transaction Entry Form */}
       <div className="p-4 border-b border-zinc-800 shrink-0">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-1.5">
             <Plus className="h-4 w-4 text-emerald-400" />
-            <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-zinc-200 ">
               Add transaction
             </h3>
           </div>
           {/* Commit Classification Pill */}
           <span
-            className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded border ${
+            className={`text-xs font-mono font-medium px-2 py-0.5 rounded border ${
               commitTag === "actual"
                 ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                 : "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
@@ -139,7 +139,7 @@ export function TransactionSidebar({
             <button
               type="button"
               onClick={() => setType("expense")}
-              className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md transition-all ${
+              className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md transition-colors ${
                 type === "expense"
                   ? "bg-rose-500/20 text-rose-300 font-semibold shadow-sm"
                   : "text-zinc-400 hover:text-zinc-200"
@@ -151,7 +151,7 @@ export function TransactionSidebar({
             <button
               type="button"
               onClick={() => setType("income")}
-              className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md transition-all ${
+              className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md transition-colors ${
                 type === "income"
                   ? "bg-emerald-500/20 text-emerald-300 font-semibold shadow-sm"
                   : "text-zinc-400 hover:text-zinc-200"
@@ -164,8 +164,7 @@ export function TransactionSidebar({
 
           {/* Amount input */}
           <div>
-            <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Amount ($)
+            <label htmlFor="transaction-amount" className="block text-xs font-medium text-zinc-400 mb-1">Amount ($)
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 font-mono text-sm">
@@ -187,8 +186,7 @@ export function TransactionSidebar({
 
           {/* Category Dropdown */}
           <div>
-            <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Category
+            <label htmlFor="transaction-category" className="block text-xs font-medium text-zinc-400 mb-1">Category
             </label>
             <select
               value={category}
@@ -205,8 +203,7 @@ export function TransactionSidebar({
 
           {/* Target Branch Option */}
           <div>
-            <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Record in
+            <label htmlFor="transaction-branch" className="block text-xs font-medium text-zinc-400 mb-1">Record in
             </label>
             <select
               value={targetBranchId}
@@ -223,8 +220,7 @@ export function TransactionSidebar({
 
           {/* Description */}
           <div>
-            <label className="block text-[11px] font-medium text-zinc-400 mb-1">
-              Note / description
+            <label htmlFor="transaction-note" className="block text-xs font-medium text-zinc-400 mb-1">Note / description
             </label>
             <input
               type="text"
@@ -251,11 +247,11 @@ export function TransactionSidebar({
         <div className="flex items-center justify-between mb-2 shrink-0">
           <div className="flex items-center gap-1.5">
             <History className="h-4 w-4 text-zinc-400" />
-            <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-zinc-200 ">
               Transaction history
             </h3>
           </div>
-          <span className="text-[10px] text-zinc-500 font-mono">
+          <span className="text-xs text-zinc-500 font-mono">
             {commits.length} transactions
           </span>
         </div>
@@ -277,11 +273,11 @@ export function TransactionSidebar({
                   className="p-2.5 rounded-lg bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 transition-colors space-y-1.5 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-zinc-400 font-semibold">
+                    <span className="font-mono text-xs text-zinc-400 font-semibold">
                       {commit.id.slice(0, 8)}
                     </span>
                     <span
-                      className={`text-[9px] font-mono px-1.5 py-0.2 rounded border ${
+                      className={`text-xs font-mono px-1.5 py-0.2 rounded border ${
                         isActual
                           ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                           : "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
@@ -296,7 +292,7 @@ export function TransactionSidebar({
                       {commit.message}
                     </span>
                     <span
-                      className={`font-bold shrink-0 ${
+                      className={`font-medium shrink-0 ${
                         commit.delta >= 0 ? "text-emerald-400" : "text-rose-400"
                       }`}
                     >
@@ -305,7 +301,7 @@ export function TransactionSidebar({
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-zinc-800/50 text-[10px] text-zinc-400 font-mono">
+                  <div className="flex items-center justify-between pt-1 border-t border-zinc-800/50 text-xs text-zinc-400 font-mono">
                     <span>{commit.payload?.category || "General"}</span>
 
                     {/* Revert Commit Button */}

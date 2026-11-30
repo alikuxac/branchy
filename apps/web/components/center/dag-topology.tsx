@@ -43,26 +43,26 @@ export function DAGTopology({
   );
 
   return (
-    <div className="h-64 border-b border-zinc-800 bg-zinc-950/60 p-4 flex flex-col shrink-0 relative overflow-hidden">
+    <div className="topology-panel border-b border-zinc-800 bg-zinc-950/60 p-4 flex flex-col shrink-0 relative overflow-hidden">
       {/* Topology Header */}
       <div className="flex items-center justify-between mb-3 shrink-0">
         <div className="flex min-w-0 items-center gap-2">
           <Layers className="h-4 w-4 text-indigo-400" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2">
-              <h3 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider">
+              <h3 className="text-xs font-semibold text-zinc-200 ">
                 Transaction history
               </h3>
-              <span className="text-[10px] text-zinc-500 font-mono">
+              <span className="text-xs text-zinc-500 font-mono">
                 {commits.length} transactions
               </span>
             </div>
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-xs text-zinc-500">
               Each node is a transaction. Scenarios are separate what-if branches.
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 text-[11px] font-mono">
+        <div className="flex items-center gap-3 text-xs font-mono">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             <span className="text-zinc-400">main · primary ledger</span>
@@ -89,7 +89,7 @@ export function DAGTopology({
               {/* Rail Line */}
               <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-emerald-500/30 z-0" />
 
-              <div className="w-20 shrink-0 z-10 flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-900 border border-emerald-500/30 text-[11px] font-mono font-medium text-emerald-400 shadow-sm">
+              <div className="w-20 shrink-0 z-10 flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-900 border border-emerald-500/30 text-xs font-mono font-medium text-emerald-400 shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 <span>main</span>
               </div>
@@ -102,13 +102,14 @@ export function DAGTopology({
                   const isMerge = node.payload.category === "merge";
 
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={node.id}
                       onClick={() => {
                         setSelectedCommit(node);
                         onSelectForkNode?.(node.id);
                       }}
-                      className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer select-none bg-zinc-950 ${
+                      className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-colors select-none bg-zinc-950 ${
                         selectedCommit?.id === node.id
                           ? "border-emerald-400 ring-2 ring-emerald-500/20"
                           : "border-zinc-800 hover:border-zinc-700"
@@ -117,7 +118,7 @@ export function DAGTopology({
                       <div
                         className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 ${
                           isMerge
-                            ? "bg-purple-500/20 text-purple-400"
+                            ? "bg-indigo-500/20 text-indigo-400"
                             : isIncome
                             ? "bg-emerald-500/20 text-emerald-400"
                             : "bg-rose-500/20 text-rose-400"
@@ -134,11 +135,11 @@ export function DAGTopology({
 
                       <div className="text-left font-mono">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] text-zinc-400 font-semibold">
+                          <span className="text-xs text-zinc-400 font-semibold">
                             {node.id.slice(0, 7)}
                           </span>
                           <span
-                            className={`text-[10px] font-bold ${
+                            className={`text-xs font-medium ${
                               node.delta >= 0 ? "text-emerald-400" : "text-rose-400"
                             }`}
                           >
@@ -146,11 +147,11 @@ export function DAGTopology({
                             {formatCurrency(node.delta)}
                           </span>
                         </div>
-                        <p className="text-[10px] text-zinc-400 truncate max-w-[110px]">
+                        <p className="text-xs text-zinc-400 truncate max-w-[110px]">
                           {node.message}
                         </p>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -160,13 +161,13 @@ export function DAGTopology({
             {isScenarioActive && (
               <div className="flex items-center gap-3 relative pl-8">
                 {/* SVG Connecting curve from fork point */}
-                <svg
+                <svg aria-hidden="true"
                   className="absolute -top-6 left-12 w-12 h-6 pointer-events-none z-0"
                   fill="none"
                 >
                   <path
                     d="M 0 0 C 0 16, 24 24, 48 24"
-                    stroke="#818cf8"
+                    stroke="var(--primary-text)"
                     strokeWidth="2"
                     strokeDasharray="4 2"
                   />
@@ -175,7 +176,7 @@ export function DAGTopology({
                 {/* Scenario Rail Line */}
                 <div className="absolute left-8 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-indigo-500/40 border-b border-dashed border-indigo-400/50 z-0" />
 
-                <div className="w-28 shrink-0 z-10 flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-900 border border-indigo-500/40 text-[10px] font-mono font-medium text-indigo-300 shadow-sm truncate">
+                <div className="w-28 shrink-0 z-10 flex items-center gap-1.5 px-2 py-1 rounded bg-zinc-900 border border-indigo-500/40 text-xs font-mono font-medium text-indigo-300 shadow-sm truncate">
                   <GitFork className="h-3 w-3 text-indigo-400 shrink-0" />
                   <span className="truncate">{activeBranch?.name.replace("scenario/", "")}</span>
                 </div>
@@ -183,17 +184,18 @@ export function DAGTopology({
                 {/* Scenario Commit Nodes */}
                 <div className="flex items-center gap-4 z-10 pl-2">
                   {scenarioCommits.length === 0 ? (
-                    <span className="text-[11px] text-zinc-500 italic pl-2">
+                    <span className="text-xs text-zinc-500 pl-2">
                       Scenario created. Add a planned transaction in the right panel.
                     </span>
                   ) : (
                     scenarioCommits.map((node) => {
                       const isIncome = node.delta > 0;
                       return (
-                        <div
+                        <button
+                          type="button"
                           key={node.id}
                           onClick={() => setSelectedCommit(node)}
-                          className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer select-none bg-zinc-950 ${
+                          className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-colors select-none bg-zinc-950 ${
                             selectedCommit?.id === node.id
                               ? "border-indigo-400 ring-2 ring-indigo-500/20"
                               : "border-indigo-500/40 hover:border-indigo-400"
@@ -215,11 +217,11 @@ export function DAGTopology({
 
                           <div className="text-left font-mono">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] text-indigo-400 font-semibold">
+                              <span className="text-xs text-indigo-400 font-semibold">
                                 {node.id.slice(0, 7)}
                               </span>
                               <span
-                                className={`text-[10px] font-bold ${
+                                className={`text-xs font-medium ${
                                   node.delta >= 0
                                     ? "text-emerald-400"
                                     : "text-rose-400"
@@ -229,11 +231,11 @@ export function DAGTopology({
                                 {formatCurrency(node.delta)}
                               </span>
                             </div>
-                            <p className="text-[10px] text-zinc-300 truncate max-w-[120px]">
+                            <p className="text-xs text-zinc-300 truncate max-w-[120px]">
                               {node.message}
                             </p>
                           </div>
-                        </div>
+                        </button>
                       );
                     })
                   )}

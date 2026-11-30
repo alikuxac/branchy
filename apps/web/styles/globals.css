@@ -1,0 +1,44 @@
+/* Hallmark · shape: product workbench · genre: modern-minimal · theme: brand · redesign: full
+ * paper: graphite · accent: cobalt · display: Geist · body: Geist · hero: Stage · nav: edge aligned · footer: columns
+ * signature: solid ledger rails and dashed scenario rails · axes: dark/sans/cobalt · posture: restrained · v2.0.0 */
+/* Hallmark · pre-emit critique: product detail carries the page; remove competing chrome, keep the existing workflows */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+@import "./landing.css";
+@import "./workspace.css";
+
+@theme inline {
+  --font-sans: var(--font-body); --font-mono: var(--font-code);
+  --color-zinc-950: var(--surface-deep); --color-zinc-900: var(--card); --color-zinc-800: var(--border); --color-zinc-700: var(--border-strong);
+  --color-zinc-600: var(--text-muted); --color-zinc-500: var(--text-muted); --color-zinc-400: var(--text-secondary); --color-zinc-300: var(--text-secondary); --color-zinc-200: var(--foreground); --color-zinc-100: var(--foreground);
+  --color-white: var(--primary-foreground); --color-black: var(--surface-deep);
+  --color-indigo-950: var(--surface-deep); --color-indigo-600: var(--primary); --color-indigo-500: var(--primary-hover); --color-indigo-400: var(--primary-text); --color-indigo-300: var(--primary-text); --color-indigo-200: var(--primary-text);
+  --color-emerald-950: var(--surface-deep); --color-emerald-600: var(--positive-soft); --color-emerald-500: var(--emerald); --color-emerald-400: var(--emerald); --color-emerald-300: var(--emerald);
+  --color-rose-600: var(--negative-soft); --color-rose-500: var(--rose); --color-rose-400: var(--rose); --color-rose-300: var(--rose);
+  --color-amber-500: var(--amber); --color-amber-400: var(--amber); --color-amber-300: var(--amber);
+}
+* { box-sizing: border-box; letter-spacing: 0; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 88px; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-body); min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button, a { transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+button:not(:disabled), summary { cursor: pointer; }
+button:active:not(:disabled), .btn:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+input:focus-visible, select:focus-visible { outline-offset: 2px; }
+h1, h2, h3, h4 { min-width: 0; overflow-wrap: break-word; font-weight: 500; }
+svg.lucide { stroke-width: 1.5; flex-shrink: 0; }
+::selection { background: var(--primary-soft); color: var(--foreground); }
+.skip-link { position: fixed; top: 12px; left: 16px; z-index: 1000; padding: var(--space-sm) 20px; background: var(--foreground); color: var(--background); border-radius: 8px; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

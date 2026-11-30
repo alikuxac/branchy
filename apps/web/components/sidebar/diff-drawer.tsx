@@ -25,8 +25,8 @@ export function DiffDrawer({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="w-full max-w-xl rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70  p-4">
+      <div role="dialog" aria-modal="true" aria-label="Scenario comparison" className="w-full max-w-xl rounded-xl border border-zinc-800 bg-zinc-900  overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4 shrink-0">
           <div>
@@ -58,11 +58,11 @@ export function DiffDrawer({
               {/* Summary Impact Cards */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-                  <span className="text-[11px] text-zinc-500 block">
+                  <span className="text-xs text-zinc-500 block">
                     Net Impact
                   </span>
                   <span
-                    className={`text-base font-bold font-mono ${
+                    className={`text-base font-medium font-mono ${
                       diff.netImpact >= 0 ? "text-emerald-400" : "text-rose-400"
                     }`}
                   >
@@ -71,18 +71,18 @@ export function DiffDrawer({
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-                  <span className="text-[11px] text-zinc-500 block">
+                  <span className="text-xs text-zinc-500 block">
                     Ahead by
                   </span>
-                  <span className="text-base font-bold font-mono text-indigo-400">
+                  <span className="text-base font-medium font-mono text-indigo-400">
                     {diff.aheadBy} {diff.aheadBy === 1 ? "commit" : "commits"}
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-                  <span className="text-[11px] text-zinc-500 block">
+                  <span className="text-xs text-zinc-500 block">
                     Behind by
                   </span>
-                  <span className="text-base font-bold font-mono text-zinc-400">
+                  <span className="text-base font-medium font-mono text-zinc-400">
                     {diff.behindBy} {diff.behindBy === 1 ? "commit" : "commits"}
                   </span>
                 </div>
@@ -90,7 +90,7 @@ export function DiffDrawer({
 
               {/* Unique commits list */}
               <div>
-                <h4 className="text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-semibold text-zinc-300  mb-2">
                   Commits unique to this scenario ({diff.uniqueToSource.length})
                 </h4>
                 {diff.uniqueToSource.length === 0 ? (
@@ -110,7 +110,7 @@ export function DiffDrawer({
                             <p className="font-medium text-zinc-200">
                               {item.message}
                             </p>
-                            <span className="font-mono text-[10px] text-zinc-500">
+                            <span className="font-mono text-xs text-zinc-500">
                               {item.commitId.slice(0, 8)}
                             </span>
                           </div>
@@ -154,7 +154,7 @@ export function DiffDrawer({
           >
             <GitMerge className="h-3.5 w-3.5" />
             <span>
-              {loadingMerge ? "Merging..." : "Chốt phương án (Merge to main)"}
+              {loadingMerge ? "Merging..." : "Merge into main"}
             </span>
           </button>
         </div>
